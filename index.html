@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>口月口日</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+  	background: #ffffff;
+  	color: #111111;
+  	font-family: "Noto Sans TC", sans-serif;
+  	min-height: 100vh;
+  	overflow-y: auto;
+    }
+
+    .page {
+        width: 100%;
+  	max-width: 500px;
+  	min-height: 100vh;
+  	margin: auto;
+  	padding: 60px 40px;
+  	display: none;
+  	flex-direction: column;
+  	align-items: center;
+  	justify-content: center;
+  	text-align: center;
+  	animation: fade 0.8s ease;
+    }
+
+    .active {
+      display: flex;
+    }
+
+    .symbol {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 42px;
+      margin-bottom: 40px;
+      letter-spacing: 2px;
+    }
+
+    .box {
+      width: 52px;
+      height: 52px;
+      border: 1.5px solid #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box input {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 26px;
+      background: transparent;
+      color: #111;
+    }
+
+    .question {
+      font-size: 14px;
+      margin-bottom: 18px;
+      opacity: 0.7;
+      letter-spacing: 1px;
+    }
+
+    .submit {
+      margin-top: 28px;
+      border: none;
+      background: transparent;
+      color: #111;
+      font-size: 13px;
+      cursor: pointer;
+      opacity: 0.5;
+      transition: 0.3s;
+    }
+
+    .submit:hover {
+      opacity: 1;
+    }
+
+    .letter {
+      line-height: 2;
+      font-size: 15px;
+      white-space: pre-wrap;
+      text-align: left;
+      max-width: 420px;
+      animation: fade 1.5s ease;
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 第一頁 -->
+  <div class="page active" id="page1">
+
+    <div class="symbol">
+      <div class="box">
+        <input type="text" id="m1" maxlength="2" />
+      </div>
+
+      <span>月</span>
+
+      <div class="box">
+        <input type="text" id="d1" maxlength="2" />
+      </div>
+
+      <span>日</span>
+    </div>
+
+    <div class="question">Michael の誕生日</div>
+
+    <button class="submit" onclick="checkFirst()">
+      enter
+    </button>
+  </div>
+
+
+  <!-- 第二頁 -->
+  <div class="page" id="page2">
+
+    <div class="symbol">
+      <div class="box">
+        <input type="text" id="m2" maxlength="2" />
+      </div>
+
+      <span>月</span>
+
+      <div class="box">
+        <input type="text" id="d2" maxlength="2" />
+      </div>
+
+      <span>日</span>
+    </div>
+
+    <div class="question">君の誕生日</div>
+
+    <button class="submit" onclick="checkSecond()">
+      enter
+    </button>
+  </div>
+
+
+  <!-- 最終頁 -->
+  <div class="page" id="finalPage">
+
+    <div class="letter">
+ハロー、まり乃
+
+元気にしてる？
+
+この手紙を開いてくれてありがとう
+
+本当はまだまだ伝えたいことがたくさんあります
+
+まずはありがとうって伝えたいです
+
+私のカナダ生活をこんなにも特別なものにしてくれてありがとう
+
+たくさんの楽しい思い出をくれてありがとう
+
+そして、私と出会ってくれてありがとう
+
+今こうして目を閉じてカナダでの日々を思い返すと、頭の中にはまり乃との思い出ばかり浮かんできますwww
+
+最初に出会ったのはCCELだったよね
+
+まり乃は私の後ろの席に座っていて
+
+見知らぬおじさんみたいな私に突然話しかけられたのにwww
+
+勇気を出して話してくれた
+
+よく一緒にMetrotownで迷子にもなったよね
+
+それでも怒らずに、ずっと友達でいてくれた
+
+その後はみんなで火鍋を食べたり
+
+一緒に餃子を作ったり
+
+すき焼きを食べたり
+
+クリスマスパーティーをしたり
+
+私の家に来て料理を食べてくれたり
+
+ゲームをしたり
+
+写真を編集したり
+
+ベッドで映画を観たりもした
+
+本当にたくさんの時間を一緒に過ごしたね
+
+クリスマスマーケット
+
+ノースバンクーバーのナイトマーケット
+
+個人のお家のクリスマスイルミネーション
+
+山にも登ったし
+
+湖にも行ったし
+
+雪でも遊んだし
+
+一緒に写真も撮った
+
+まり乃がずっと行きたがっていた動物園にも行った
+
+たくさんの小さな町にも行った
+
+シアトルにまで行ったよね
+
+私は本当にまり乃と出かける時間が大好きだった
+
+好きになる前も
+
+好きになった後も
+
+まり乃と一緒にいると自然体でいられて
+
+本当に居心地が良かった
+
+その中でも一番嬉しかったのは
+
+体調が悪かったのに
+
+雨の日にわざわざ私の誕生日を祝いに来てくれたこと
+
+まり乃は私の誕生日を祝ってくれた初めての友達だった
+
+しかも私はまり乃のことが好きだったから
+
+あの日は本当に感動した
+
+だから絶対に何かの形で恩返しをしたいって思った
+
+だから今でも
+
+これからも
+
+友達でいられたら嬉しいです
+
+私が告白しなければよかったのかもしれない
+
+実は最初に会った時から
+
+きっと無理だろうなって分かっていた
+
+本当に友達になりたいと思って近づいたんだ
+
+恋愛で何度も傷ついてきたから
+
+もう恋なんてしたくないと思っていた
+
+でもまり乃が現れた
+
+まり乃と過ごす中で
+
+また誰かを好きになる楽しさを思い出した
+
+あの頃はみんなに諦めろって言われてた
+
+それでも私にはできなかった
+
+少しの間でも向き合ってくれてありがとう
+
+私のことで悩んでくれてありがとう
+
+まり乃が現れてくれたおかげで
+
+私の世界は温かくなった
+
+これから先どうなるとしても
+
+少なくとも一度はそんな時間を持てた
+
+もしかしたら私はずっと間違っていたのかもしれない
+
+でもまり乃に対する気持ちだけは本気だった
+
+まり乃は最初から私が諦めるのを待っていたんだと思う
+
+私も台湾へ帰ったら手放そうと決めていた
+
+でもあの時
+
+「台湾に帰っても待っててくれる？」
+
+って聞かれたら
+
+そりゃ「待つよ」って答えるしかないじゃんwww
+
+でもきっと
+
+あの返事はまり乃を困らせてしまったよね
+
+そういえば
+
+次は韓国へワーホリに行こうかなって考えてる
+
+また話す機会があるか分からないから
+
+先に手紙に書いておくねwww
+
+これから韓国語も勉強しないといけないし
+
+お金も貯めないといけない
+
+やることがいっぱいだ〜
+
+次に会う時は韓国語で話そうねwww
+
+最後に一つだけ聞いてもいい？
+
+もし時間をやり直せるなら
+
+まり乃はもう一度私の友達になってくれますか？
+
+<br><br><br><br><br><br>
+
+<div style="text-align:center; opacity:0.5; font-size:13px;">
+ここにもう一通手紙があります
+もしこれからも友達でいてくれるなら、押さないでください
+</div>
+
+<div style="text-align:center; margin-top:18px;">
+  <button class="submit" onclick="goConfirmPage()">
+    入る
+  </button>
+</div>
+</div>
+</div>
+
+<!-- 確認頁 -->
+<div class="page" id="confirmPage">
+
+  <div class="question" style="font-size:20px;">
+    本当に読むの？？
+  </div>
+
+  <button class="submit" onclick="openSecondLetter()">
+    読む
+  </button>
+
+</div>
+
+
+<!-- 第二封信 -->
+<div class="page" id="secondLetterPage">
+
+  <div class="letter">
+
+やっぱり開いちゃったんだねwww
+
+実はちょっと文句を言いたかっただけです
+
+帰る前にもう一度一緒に遊ぼうって言ってたじゃん？
+
+なんで急に彼氏が現れるの〜 ୧(≧ε≦)୨
+
+不公平だよ！！！
+
+反則！！！
+
+でも前にも言った通り
+
+私はちゃんとまり乃の幸せを嬉しく思ってるよ
+
+ただ...
+
+なんでこのタイミングなの...
+
+私が台湾に帰った後じゃダメだったの...？
+
+本当に傷ついた...
+
+ただでも
+
+もう一度まり乃を誘うだけで精一杯だったんだ
+
+なのに今は
+
+まるで「どこかへ行って」って言われてるみたいで
+
+今の私はメッセージを送ることすらできない...
+
+私はただ
+
+もう一度友達として遊びたかっただけなんだ
+
+まり乃が熱を出してた時
+
+私は本当にすごく心配してた...
+
+今すぐ飛んで行って看病したかった
+
+メッセージで体調を気にかけたかった
+
+もちろん話もしたかった
+
+でも私はまり乃の邪魔になるのが怖かった
+
+だから大人しく待つことにした
+
+元気になったら
+
+また一緒に遊んで
+
+また一緒に話そうって
+
+その間
+
+私はたくさんの観光地を調べて
+
+たくさん面白そうな場所を探してた
+
+ただまり乃を連れて行きたかったから
+
+私は頑張った
+
+本当に頑張った...
+
+まり乃を怖がらせたくなくて
+
+だからなるべく邪魔しないように頑張ってた
+
+やっと元気になったと思ったのに
+
+結果はこれだった...
+
+もうすぐ私は帰るのに
+
+私がまり乃に優しくしたことは
+
+まり乃の責任じゃないって分かってる
+
+でも
+
+少なくとも帰る前までは
+
+私を傷つけないと思ってた
+
+まり乃もたくさん私のことを考えてくれてたのは分かってる
+
+でも...
+
+ごめん
+
+やっぱり私はこの結果を受け入れるのが難しい...
+
+もともと
+
+まり乃が私と二人で会ってくれるだけで
+
+私が諦めるための一番簡単な方法だった
+
+それなのに
+
+それすら途中でなくなってしまった
+
+その後に会えた時も
+
+来てくれたことは嬉しかった
+
+でも
+
+まり乃は私に何も聞こうとしなかった
+
+嬉しかったはずなのに
+
+逆にもっと近づきにくくなった
+
+私はこれからも友達でいたいと思ってる
+
+本当に
+
+でも
+
+まり乃はあまりそう思ってないように感じた...
+
+それでも約束を守って会いに来てくれてありがとう
+
+改めて
+
+私の世界に現れてくれてありがとう
+
+でも
+
+もしかしたら私は
+
+まり乃の世界に現れない方が良かったのかもしれない
+
+だから約束通り忘れるよ
+
+まり乃の方が先に約束を破ったのにwww
+
+それと
+
+改めて
+
+ちゃんと彼氏って呼べる人ができておめでとう
+
+やっぱりまり乃は魅力のある人だね
+
+恋愛を思いっきり楽しんでね
+
+私はまり乃を好きになったことを後悔してない
+
+最後にどんな形で私を傷つけたとしても
+
+そのせいでまり乃を嫌いになることはない
+
+もしこの内容でまり乃を嫌な気持ちにさせたなら
+
+ごめんなさい
+
+本当にごめんなさい
+
+本当に…
+
+ごめん…
+
+  </div>
+
+</div>
+
+
+  <script>
+
+    function checkFirst() {
+      const month = parseInt(document.getElementById('m1').value);
+      const day = parseInt(document.getElementById('d1').value);
+
+      if (month === 1 && day === 29) {
+        document.getElementById('page1').classList.remove('active');
+        document.getElementById('page2').classList.add('active');
+      }
+    }
+
+
+    function checkSecond() {
+      const month = parseInt(document.getElementById('m2').value);
+      const day = parseInt(document.getElementById('d2').value);
+
+      if (month === 3 && day === 23) {
+        document.getElementById('page2').classList.remove('active');
+        document.getElementById('finalPage').classList.add('active');
+      }
+    }
+
+function goConfirmPage() {
+
+  document.getElementById('finalPage').classList.remove('active');
+  document.getElementById('confirmPage').classList.add('active');
+
+}
+
+
+function openSecondLetter() {
+
+  document.getElementById('confirmPage').classList.remove('active');
+  document.getElementById('secondLetterPage').classList.add('active');
+
+}
+
+  </script>
+
+</body>
+</html>
